@@ -6,5 +6,9 @@ node_modules/
 .env.* 
 
 
+# Optional: Ignore uploads/temp directories
+uploads/
+
+
 
 
