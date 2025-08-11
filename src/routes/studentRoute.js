@@ -7,6 +7,7 @@ import {
   updatestudentbyId
 } from '../controller/StudentController.js';
 import { verifyToken } from '../middlewares/verifyToken.js';
+import { canAccess } from '../middlewares/verifyRole.js';
 
 const router = express.Router();
 
@@ -54,7 +55,7 @@ const router = express.Router();
  *       400:
  *         description: Bad request - Invalid input data
  */
-router.post('/addstudent', verifyToken, createStudent);
+router.post('/addstudent', verifyToken,canAccess(["admin","faculty"]), createStudent);
 
 /**
  * @swagger
@@ -70,7 +71,7 @@ router.post('/addstudent', verifyToken, createStudent);
  *       401:
  *         description: Unauthorized - Invalid or missing token
  */
-router.get('/getstudents', verifyToken, getAllstudents);
+router.get('/getstudents', verifyToken,canAccess(["admin","faculty"]), getAllstudents);
 
 /**
  * @swagger
@@ -95,7 +96,7 @@ router.get('/getstudents', verifyToken, getAllstudents);
  *       401:
  *         description: Unauthorized - Invalid or missing token
  */
-router.get('/getstudent/:id', verifyToken, getstudentbyId);
+router.get('/getstudent/:id', verifyToken,canAccess(["admin","faculty"]), getstudentbyId);
 
 /**
  * @swagger
@@ -120,7 +121,7 @@ router.get('/getstudent/:id', verifyToken, getstudentbyId);
  *       401:
  *         description: Unauthorized - Invalid or missing token
  */
-router.delete('/deletestudent/:id', verifyToken, deletestudentbyId);
+router.delete('/deletestudent/:id', verifyToken,canAccess(["admin","faculty"]), deletestudentbyId);
 
 /**
  * @swagger

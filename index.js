@@ -13,16 +13,20 @@ import swaggerSpec from "./src/swagger/swagger.js";
 import swaggerUi from "swagger-ui-express";
 import facultyRoutes from "./src/routes/facultyRoute.js";
 import { AppDataSource } from "./src/config/datasource.js";
+import { errorHandler } from "./src/middlewares/errorhandler.js";
+errorHandler
 
-app.use("/uploads", express.static("uploads"));
-app.use(cors());
 app.use(express.json());
+app.use(cors());
+app.use(errorHandler)
 
 // Debug Swagger spec to verify routes
 console.log(
   "Swagger Specc>>>>>>>>>>>>>>>>>>:",
   JSON.stringify(swaggerSpec, null, 2)
 );
+
+app.use(express.urlencoded({ extended: true }));
 
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 

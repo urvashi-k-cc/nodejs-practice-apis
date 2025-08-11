@@ -1,5 +1,8 @@
 const messages={
 
+    //role based messages
+    CAN_NOT_CREATE_ADMIN:"You cannot create admin accounts via signup",
+
     //common messages
     INTERNAL_SERVER_ERROR:"Something went wrong. Please try again later.",
 

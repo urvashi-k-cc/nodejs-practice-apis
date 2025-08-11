@@ -1,4 +1,3 @@
-// ✅ Correct for ESM
 import { EntitySchema } from "typeorm";
 
 export const Faculty = new EntitySchema({
@@ -9,16 +8,32 @@ export const Faculty = new EntitySchema({
       primary: true,
       type: "int",
       generated: true,
-    },
+    },    
     name: {
-      type: "varchar",
+      type: "varchar",  
+      nullable: false,
     },
     subject: {
       type: "varchar",
+      nullable: false,
     },
     experience: {
       type: "varchar",
       nullable: true,
+    },
+    role: {
+      type: "varchar",
+      default: "faculty",
+      nullable: false,
+    },
+    email: {
+      type: "varchar",
+      nullable: false,
+      unique: true,
+    },
+    allotPassword: {
+      type: "varchar",
+      nullable: false,
     },
     createdAt: {
       type: "timestamp",

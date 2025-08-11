@@ -7,6 +7,7 @@ import {
   updateFacultyController,
 } from "../controller/FacultyController.js";
 import { verifyToken } from "../middlewares/verifyToken.js";
+import { canAccess } from "../middlewares/verifyRole.js";
 
 const router = express.Router();
 /**
@@ -97,7 +98,7 @@ const router = express.Router();
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.post("/addfaculty",verifyToken, createFacultyController);
+router.post("/addfaculty",verifyToken,canAccess(["admin"]), createFacultyController);
 /**
  * @swagger
  * /api/faculty/getallfaculties:
@@ -129,7 +130,7 @@ router.post("/addfaculty",verifyToken, createFacultyController);
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.get("/getallfaculties",verifyToken, listingAllFacultyController);
+router.get("/getallfaculties",verifyToken,canAccess(["admin"]), listingAllFacultyController);
 /**
  * @swagger
  * /api/faculty/{id}:
@@ -179,7 +180,7 @@ router.get("/getallfaculties",verifyToken, listingAllFacultyController);
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.get("/:id",verifyToken, getfacultyByIdController);
+router.get("/:id",verifyToken,canAccess(["admin"]), getfacultyByIdController);
 /**
  * @swagger
  * /api/faculty/delete/{id}:
@@ -235,7 +236,7 @@ router.get("/:id",verifyToken, getfacultyByIdController);
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.delete("/delete/:id",verifyToken, deleteFacultyByIdController);
+router.delete("/delete/:id",verifyToken,canAccess(["admin"]), deleteFacultyByIdController);
 /**
  * @swagger
  * /api/faculty/update/{id}:
@@ -297,7 +298,7 @@ router.delete("/delete/:id",verifyToken, deleteFacultyByIdController);
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.put("/update/:id",verifyToken, updateFacultyController);
+router.put("/update/:id",verifyToken,canAccess(["admin"]), updateFacultyController);
 
 export default router;
   

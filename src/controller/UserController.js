@@ -1,18 +1,26 @@
-import * as userServices from "../services/UserServices.js";
+import{ createUserService } from "../services/UserServices.js";
 import messages from "../constants/messages.js";
 
-//create user 
-export const createUser = async (req, res, next) => {
+export const createUser = async (req, res) => {
   try {
-    const user = await userServices.createUserService(req.body);
-    res.status(201).json({
-      success: messages.USER_CREATED,
-      data: user,
-    });
+    console.log("controller getting>>>>>>>>>>>>>", req.body);
+
+    if (!req.body) {
+      return res.status(400).json({ success: false, error: "Missing request body" });
+    }
+
+    const { name, email, password, role, adminPassword } = req.body;
+
+    // call your service here
+    const user = await createUserService(req.body);
+
+    res.status(201).json({ success: true, data: user });
   } catch (error) {
-    next(error);
+    console.error(error);
+    res.status(error.status || 500).json({ success: false, error: error.message });
   }
 };
+
 
 // Sign in user controller
 export const signinUser = async (req, res, next) => {
@@ -30,4 +38,3 @@ export const signinUser = async (req, res, next) => {
     next(error);
   }
 };
-
